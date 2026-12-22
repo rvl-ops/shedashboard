@@ -622,7 +622,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('
 document.addEventListener('pointerdown',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');c.classList.add('lit');setTimeout(()=>c.classList.remove('lit'),260)});
 /* this version keeps everything on this device; there is no account and no sync */
 const SY={st:'local',mem(){return null},has(){return false},live(){return false},set(st){this.st=st},say(){return'Everything is saved on this device. Back up to a file now and then.'},touch(){},boot(){this.set('local')},acct(){return'<p class="un">This version has no account and no sync. Use Backup below to keep a copy.</p>'},nudge(){return''},now(){},mine(){return S},authErr(){},
- ver2:'<p class="un" style="margin-top:6px">Version 1.2.1, on this device only</p>'};
+ ver2:'<p class="un" style="margin-top:6px">Version 1.2.2, on this device only</p>'};
 if('serviceWorker'in navigator&&isSecureContext)addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;store();location.reload()}})});
 try{navigator.storage?.persist?.()}catch{}
 /* shell */
